@@ -1,0 +1,100 @@
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.manga-card {
+    background-color: #2a2a2a;
+    border: 1px solid #3a3a3a;
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.manga-card:hover {
+    transform: translateY(-5px);
+}
+
+.manga-card img {
+    height: 250px;
+    object-fit: cover;
+}
+
+.no-cover {
+    height: 250px;
+    background: linear-gradient(45deg, #333, #555);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.reader-container img {
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.reader-controls {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 15px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reader-navigation {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: #0056b3;
+}
+
+.btn {
+    background: #007bff;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.upload-section {
+    background: #2a2a2a;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.manga-cover {
+    max-width: 300px;
+    border-radius: 8px;
+}
+
+.list-group-item {
+    margin-bottom: 5px;
+    border-radius: 5px !important;
+}
+
+.list-group-item:hover {
+    background-color: #3a3a3a !important;
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lendo <%= chapterName %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="reader-controls">
+        <a href="/manga/<%= mangaName %>" class="btn">⬅ Voltar</a>
+        <span class="page-indicator">Página <span id="currentPage">1</span> / <%= pages.length %></span>
+    </div>
+    
+    <div class="reader-container">
+        <% pages.forEach((page, index) => { %>
+            <img 
+                src="/manga/<%= mangaName %>/<%= chapterName %>/<%= page %>" 
+                class="manga-page" 
+                data-page="<%= index + 1 %>"
+                loading="lazy"
+                alt="Página <%= index + 1 %>"
+            >
+        <% }); %>
+    </div>
+    
+    <div class="reader-navigation">
+        <button id="prevPage" class="nav-btn">Anterior</button>
+        <button id="nextPage" class="nav-btn">Próxima</button>
+    </div>
+    
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                window.scrollBy(0, window.innerHeight);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                window.scrollBy(0, -window.innerHeight);
+            }
+        });
+        
+        window.addEventListener('scroll', () => {
+            const pages = document.querySelectorAll('.manga-page');
+            let currentPage = 1;
+            
+            pages.forEach((page, index) => {
+                const rect = page.getBoundingClientRect();
+                if (rect.top <= window.innerHeight / 2) {
+                    currentPage = index + 1;
+                }
+            });
+            
+            document.getElementById('currentPage').textContent = currentPage;
+        });
+    </script>
+</body>
+</html>

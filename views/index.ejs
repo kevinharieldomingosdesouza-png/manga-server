@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Servidor de Mangás</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand">📚 Manga Server</span>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="upload-section mb-4">
+            <h3>Adicionar Mangá</h3>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <input type="text" name="mangaName" class="form-control" placeholder="Nome do Mangá" required>
+                </div>
+                <div class="mb-3">
+                    <input type="file" name="mangaFiles" class="form-control" multiple accept=".zip,.rar,.cbr,.cbz,.jpg,.png,.jpeg,.webp" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+        </div>
+        
+        <div class="manga-grid">
+            <h2>Minha Biblioteca</h2>
+            <div class="row">
+                <% if (mangas && mangas.length > 0) { %>
+                    <% mangas.forEach(manga => { %>
+                        <div class="col-md-3 col-sm-4 col-6 mb-4">
+                            <div class="card manga-card">
+                                <a href="/manga/<%= manga.name %>" style="text-decoration: none; color: white;">
+                                    <% if (manga.coverImage) { %>
+                                        <img src="<%= manga.coverImage %>" class="card-img-top" alt="<%= manga.name %>">
+                                    <% } else { %>
+                                        <div class="no-cover">Sem Capa</div>
+                                    <% } %>
+                                    <div class="card-body">
+                                        <h5 class="card-title"><%= manga.name %></h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    <% }); %>
+                <% } else { %>
+                    <div class="col-12 text-center">
+                        <p>Nenhum mangá adicionado ainda.</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
